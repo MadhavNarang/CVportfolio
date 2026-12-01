@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madhav Narang — I BUILD THINGS THAT THINK.</title>
+  <meta name="description" content="Portfolio of Madhav Narang, a Computer Science and Engineering student focused on software development, AI/ML, and building practical systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --bg: #0c0b0a;
+      --surface: #1a1715;
+      --surface2: #2a2522;
+      --border: #3d3733;
+      --text: #efeae5;
+      --textDim: #b5aaa2;
+      --beige: #d6c9bc;
+      --beigeLight: #e8ddd2;
+      --accent: #d6c9bc;
+      --radius: 12px;
+      --font: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--beige); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: #fff; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+    section { padding: 110px 0; border-bottom: 1px solid var(--border); }
+    section:last-child { border-bottom: none; }
+
+    /* typography */
+    .section-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--textDim);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    h2 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--beigeLight);
+    }
+    h2 .highlight { color: var(--beige); }
+
+    /* nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 11, 10, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--textDim); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--beige); }
+    .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 4px; }
+    .cv-btn {
+      background: var(--beige);
+      color: #0c0b0a !important;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      transition: background 0.2s;
+    }
+    .cv-btn:hover { background: #fff; }
+
+    /* hero */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 40px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero h1 {
+      font-size: 5.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--beigeLight);
+    }
+    .hero h1 .outline {
+      display: block;
+      color: var(--bg);
+      -webkit-text-stroke: 2px var(--beige);
+      text-stroke: 2px var(--beige);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: var(--surface2);
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: var(--beige);
+      font-weight: 500;
+      border: 1px solid var(--border);
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+    .hero p { font-size: 1.5rem; color: var(--textDim); max-width: 600px; margin: 20px 0 34px; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta-primary {
+      background: var(--beige);
+      color: #0c0b0a;
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .cta-primary:hover { background: #fff; transform: scale(1.02); }
+    .cta-secondary {
+      background: var(--surface2);
+      color: var(--text);
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      transition: 0.2s;
+    }
+    .cta-secondary:hover { background: var(--border); color: #fff; }
+    .social-links { display: flex; gap: 16px; margin-top: 24px; }
+    .social-links a { color: var(--textDim); font-size: 1.4rem; transition: 0.2s; font-weight: 500; }
+    .social-links a:hover { color: var(--beige); }
+
+
+    .terminal-photo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .terminal-photo img {
+      width: 390px;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    /* terminal */
+    .terminal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      font-family: var(--mono);
+      font-size: 1rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    .terminal-header { display: flex; gap: 8px; margin-bottom: 16px; }
+    .terminal-header span { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .terminal-header span:nth-child(1) { background: #ff5f56; }
+    .terminal-header span:nth-child(2) { background: #ffbd2e; }
+    .terminal-header span:nth-child(3) { background: #27c93f; }
+    .terminal-body { color: #b5aaa2; }
+    .terminal-body .line { display: flex; gap: 8px; flex-wrap: wrap; }
+    .terminal-body .prompt { color: var(--beige); }
+    .terminal-body .cmd {
+      color: #e8ddd2;
+      cursor: pointer;
+      transition: 0.1s;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .terminal-body .cmd:hover { color: var(--beige); background: var(--surface2); }
+    .terminal-output { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); min-height: 60px; color: #d6c9bc; }
+
+    /* timeline */
+    .timeline { display: flex; flex-direction: column; gap: 32px; margin-top: 24px; }
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: 0.2s;
+      cursor: default;
+    }
+    .timeline-item:hover { border-color: var(--beige); transform: translateX(4px); }
+    .timeline-item .title { font-size: 1.5rem; font-weight: 600; color: var(--beigeLight); }
+    .timeline-item .sub { color: var(--beige); font-weight: 500; }
+    .timeline-item .date { color: var(--textDim); font-size: 0.8rem; margin: 4px 0 12px; font-family: var(--mono); }
+    .timeline-item ul { padding-left: 20px; color: var(--textDim); }
+    .timeline-item ul li { margin-bottom: 4px; }
+
+    /* skills */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: 0.2s;
+    }
+    .skill-card:hover { border-color: var(--beige); transform: translateY(-4px); }
+    .skill-card h4 { font-weight: 600; margin-bottom: 12px; color: var(--beigeLight); font-size: 1rem; letter-spacing: 0.02em; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tags span { background: var(--surface2); padding: 2px 12px; border-radius: 20px; font-size: 0.75rem; color: var(--textDim); border: 1px solid var(--border); }
+
+    /* leadership KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 24px;
+      margin: 32px 0;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .kpi:hover { border-color: var(--beige); }
+    .kpi .number { font-size: 2.6rem; font-weight: 700; color: var(--beige); }
+    .kpi .label { color: var(--textDim); font-size: 0.8rem; }
+
+    /* projects */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 38px;
+      margin: 24px 0;
+      transition: 0.2s;
+    }
+    .project-card:hover { border-color: var(--beige); }
+    .project-card .project-number { font-family: var(--mono); color: var(--textDim); font-size: 0.8rem; }
+    .project-card h3 { font-size: 2.8rem; font-weight: 700; color: var(--beigeLight); letter-spacing: -0.02em; }
+    .project-card .stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .project-card .stack span { background: var(--surface2); padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; border: 1px solid var(--border); color: var(--textDim); font-family: var(--mono); }
+
+    /* architecture */
+    .arch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 38px;
+      margin-top: 24px;
+    }
+    .arch-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .arch-node {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: var(--textDim);
+    }
+    .arch-node:hover { border-color: var(--beige); background: #2a2522; color: #fff; transform: scale(1.04); }
+    .arch-desc { margin-top: 16px; padding: 12px; background: var(--bg); border-radius: 8px; width: 100%; text-align: center; color: var(--beige); border: 1px solid var(--border); min-height: 50px; display: flex; align-items: center; justify-content: center; }
+
+    /* how i think */
+    .think-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 32px 0;
+    }
+    .think-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 24px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 500;
+      min-width: 100px;
+      text-align: center;
+    }
+    .think-step:hover { border-color: var(--beige); background: var(--surface2); transform: translateY(-4px); }
+    .think-step.active { border-color: var(--beige); background: var(--surface2); box-shadow: 0 0 20px rgba(214, 201, 188, 0.1); }
+    .think-desc { margin-top: 20px; padding: 26px; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); min-height: 80px; color: var(--textDim); text-align: center; display: flex; align-items: center; justify-content: center; }
+
+    /* contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      margin-bottom: 16px;
+      font-family: var(--font);
+    }
+    .contact-form button { background: var(--beige); border: none; padding: 12px 32px; border-radius: 40px; color: #0c0b0a; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .contact-form button:hover { background: #fff; }
+
+    footer { padding: 32px 0; text-align: center; color: var(--textDim); font-size: 0.8rem; border-top: 1px solid var(--border); }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; flex-direction: column; background: var(--surface); padding: 26px; border-radius: var(--radius); position: absolute; top: 60px; right: 20px; width: 200px; border: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .hero h1 { font-size: 3.8rem; }
+      h2 { font-size: 2.7rem; }
+    }
+    @media (max-width: 500px) {
+      .hero h1 { font-size: 2.8rem; }
+      .think-flow { flex-direction: column; align-items: center; }
+    }
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; background: var(--beige); z-index: 200; width: 0%;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <span style="font-weight: 700; letter-spacing: -0.02em; color: var(--beige); font-size: 1.5rem;">MN.</span>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#thinking">How I Think</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#" class="cv-btn">CV</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <section id="hero" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">✦ Computer Science · Software · AI/ML</div>
+        <h1>I BUILD<br /><span class="outline">THINGS</span><br />THAT THINK.</h1>
+        <p>A Computer Science & Engineering student building practical software, exploring intelligent systems, and learning how to turn ambiguous problems into working systems.</p>
+        <div class="cta-group">
+          <a href="#projects" class="cta-primary">View Work</a>
+          <a href="#" class="cta-secondary">CV</a>
+          <a href="#contact" class="cta-secondary">Connect</a>
+        </div>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/madhav-narang-7617a3381/" target="_blank">in</a>
+          <a href="https://github.com/MadhavNarang" target="_blank">gh</a>
+          <a href="mailto:narangmadhav64@gmail.com">✉</a>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center;">
+      <div class="terminal-photo">
+        <img src="photo.png" alt="Madhav Narang" />
+      </div>
+      <div class="terminal">
+        <div class="terminal-header"><span></span><span></span><span></span></div>
+        <div class="terminal-body">
+          <div class="line">
+            <span class="prompt">➜</span>
+            <span class="cmd" data-cmd="about">about</span>
+            <span class="cmd" data-cmd="skills">skills</span>
+            <span class="cmd" data-cmd="projects">projects</span>
+            <span class="cmd" data-cmd="experience">experience</span>
+            <span class="cmd" data-cmd="contact">contact</span>
+            <span class="cmd" data-cmd="sudo">sudo</span>
+          </div>
+          <div class="terminal-output" id="terminalOutput">Madhav.exe ready — click a command ↑</div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- experience -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-label">02 / Experience</div>
+      <h2>CODE IS<br /><span class="highlight">ONLY HALF</span><br />THE EQUATION.</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="title">Senior Manager — Incoming Corporate Sector</div>
+          <div class="sub">AIESEC in India · India</div>
+          <div class="date">FEB 2026 — AUG 2026</div>
+          <ul>
+            <li>Led end-to-end operations for incoming global volunteer programs.</li>
+            <li>Coordinated virtual meetings with international partner entities.</li>
+            <li>Cross-functional leadership, problem-solving, and mentoring junior members.</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="title">Junior Business Development Manager</div>
+          <div class="sub">AIESEC in India · India</div>
+          <div class="date">AUG 2025 — FEB 2026</div>
+          <ul>
+            <li>Researched partner organizations, built lead database across 3 regional teams.</li>
+            <li>Supported partnership development, lead generation and POC extraction.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- skills -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-label">03 / Technical index</div>
+      <h2>THE <span class="highlight">TOOLKIT.</span></h2>
+      <div class="skill-grid">
+        <div class="skill-card"><h4>LANGUAGES</h4><div class="skill-tags"><span>Python</span><span>JavaScript</span><span>C</span><span>SQL</span></div></div>
+        <div class="skill-card"><h4>AI / ML</h4><div class="skill-tags"><span>Content-Based Filtering</span><span>Similarity Models</span><span>Recommendation Systems</span><span>Prompt Engineering</span></div></div>
+        <div class="skill-card"><h4>DATA / TOOLS</h4><div class="skill-tags"><span>MySQL</span><span>PostgreSQL</span><span>Git</span><span>VS Code</span><span>Jupyter</span><span>Colab</span></div></div>
+        <div class="skill-card"><h4>SOFT SKILLS</h4><div class="skill-tags"><span>Leadership</span><span>Strategic Planning</span><span>Stakeholder Comm.</span><span>Team Collaboration</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-label">01 / Selected work</div>
+      <h2>SOLVE THE<br /><span class="highlight">WEIRD ONE.</span></h2>
+      <div class="project-card">
+        <div class="project-number">PROJECT / 001</div>
+        <h3>RAIL INTEL</h3>
+        <p style="color: var(--textDim); margin: 8px 0 12px;">Railway Route &amp; Waitlist Alternative Analyzer</p>
+        <p style="color: var(--textDim);">An asynchronous analysis engine evaluates candidate station pairs using seat availability, route overlap and confirmation probability, while a Next.js dashboard compares the alternatives.</p>
+        <div class="stack"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Next.js</span><span>Celery</span><span>Tailwind</span></div>
+        <a href="https://github.com/AYUS5/rail-intel-mvp" style="display:inline-block; margin-top:12px;">GitHub →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">PROJECT / 002</div>
+        <h3>WATER LEVEL DETECTION SYSTEM</h3>
+        <p style="color: var(--textDim); margin: 8px 0 12px;">Real-Time Water Level Monitoring & Alert System</p>
+        <p style="color: var(--textDim);">A sensor-based system designed to detect and monitor water levels in real time, helping identify rising water levels and trigger alerts when predefined thresholds are reached.</p>
+        <div class="stack"><span>IoT</span><span>Sensors</span><span>Embedded Systems</span><span>Arduino</span><span>Real-Time Monitoring</span></div>
+        <a href="#" style="display:inline-block; margin-top:12px;">View Project →</a>
+      </div>
+
+      <!-- architecture (interactive) -->
+      <div style="margin-top:40px;">
+        <h4 style="margin-bottom:12px; color: var(--beigeLight); font-weight: 500;">ARCHITECTURE</h4>
+        <div class="arch">
+          <div class="arch-row">
+            <div class="arch-node" data-arch="User">User</div>
+            <div class="arch-node" data-arch="Next.js">Next.js</div>
+            <div class="arch-node" data-arch="FastAPI">FastAPI</div>
+            <div class="arch-node" data-arch="Engine">Analysis Engine</div>
+            <div class="arch-node" data-arch="Provider">Data Layer</div>
+            <div class="arch-node" data-arch="PostgreSQL">PostgreSQL</div>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
+            <div class="arch-node" data-arch="Celery">Celery</div>
+            <div class="arch-node" data-arch="Monitoring">Monitoring</div>
+          </div>
+          <div class="arch-desc" id="archDesc">Click a component for explanation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- leadership -->
+  <section id="leadership">
+    <div class="container">
+      <div class="section-label">04 / Impact</div>
+      <h2>LEADERSHIP<br /><span class="highlight">&amp; GROWTH</span></h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="number" data-count="4">0</div><div class="label">Team Led</div></div>
+        <div class="kpi"><div class="number" data-count="15">0</div><div class="label">Operational Growth %</div></div>
+        <div class="kpi"><div class="number" style="font-size:1.6rem;">Senior Mgr</div><div class="label">Leadership Role</div></div>
+        <div class="kpi"><div class="number" style="font-size:1.4rem;">AIESEC</div><div class="label">Experience</div></div>
+      </div>
+      <p style="color:var(--textDim);">15% operational growth achieved during 6‑month term as Senior Manager.</p>
+    </div>
+  </section>
+
+  <!-- how i think (interactive) -->
+  <section id="thinking">
+    <div class="container">
+      <div class="section-label">05 / Methodology</div>
+      <h2>HOW I <span class="highlight">THINK.</span></h2>
+      <div class="think-flow" id="thinkFlow">
+        <div class="think-step active" data-think="problem">Problem</div>
+        <div class="think-step" data-think="research">Research</div>
+        <div class="think-step" data-think="breakdown">Break Down</div>
+        <div class="think-step" data-think="design">Design</div>
+        <div class="think-step" data-think="build">Build</div>
+        <div class="think-step" data-think="test">Test</div>
+        <div class="think-step" data-think="improve">Improve</div>
+      </div>
+      <div class="think-desc" id="thinkDesc">Click any step to see my approach.</div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">06 / Contact</div>
+      <h2>LET'S BUILD<br /><span class="highlight">SOMETHING</span><br />DIFFICULT.</h2>
+      <p style="color:var(--textDim); max-width:500px; margin: 16px 0 32px;">Software, AI/ML, cloud, projects or opportunities where technical thinking meets real-world execution.</p>
+      <div class="contact-grid">
+        <div>
+          <p><strong style="color: var(--beige);">Email</strong><br /><a href="mailto:narangmadhav64@gmail.com">narangmadhav64@gmail.com</a></p>
+          <p><strong style="color: var(--beige);">LinkedIn</strong><br /><a href="https://www.linkedin.com/in/madhav-narang-7617a3381/" target="_blank">linkedin.com/Madhav-Narang</a></p>
+          <p><strong style="color: var(--beige);">GitHub</strong><br /><a href="https://github.com/MadhavNarang" target="_blank">github.com/MadhavNarang</a></p>
+          <p><strong style="color: var(--beige);">Mobile</strong><br />+91-7505429226</p>
+        </div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Demo: message not sent. Connect backend to deliver.');">
+          <input placeholder="Name" required />
+          <input type="email" placeholder="Email" required />
+          <textarea rows="4" placeholder="Message"></textarea>
+          <button type="submit">Send Message</button>
+          <p style="font-size:0.7rem; color:var(--textDim); margin-top:8px;">Demo contact form — backend integration ready.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="container">© 2026 Madhav Narang · Built with Next.js + Tailwind · <span style="color:var(--beige);">#build</span></div></footer>
+
+  <script>
+    // --- terminal ---
+    const terminalCmds = {
+      about: "Madhav Narang · CSE student · AI/ML · building practical systems.",
+      skills: "Python, JavaScript, C, SQL · FastAPI · Next.js · PostgreSQL · Celery",
+      projects: "Rail Intel — railway alternative analyzer. Async engine + Next.js dashboard.",
+      experience: "Senior Manager (AIESEC) · Junior Business Dev · leadership & ops.",
+      contact: "narangmadhav64@gmail.com · LinkedIn: madhav-narang · +91-7505429226",
+      sudo: "sudo: command not found. Try: sudo madhav --about"
+    };
+    document.querySelectorAll('.cmd').forEach(el => {
+      el.addEventListener('click', () => {
+        const key = el.dataset.cmd;
+        let output = terminalCmds[key] || 'command not found';
+        if (key === 'sudo') {
+          output = 'sudo: madhav --about → "Leadership + engineering + curiosity."';
+        }
+        document.getElementById('terminalOutput').innerHTML = `<span style="color:var(--beige)">➜ ${key}</span> ${output}`;
+      });
+    });
+
+    // --- hamburger ---
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // --- scroll progress ---
+    window.addEventListener('scroll', () => {
+      const scroll = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+      document.getElementById('scrollProgress').style.width = (scroll * 100) + '%';
+    });
+
+    // --- animated counters ---
+    const counters = document.querySelectorAll('.number[data-count]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.count);
+          let current = 0;
+          const step = Math.ceil(target / 30);
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) { el.textContent = target; clearInterval(timer); }
+            else el.textContent = current;
+          }, 30);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => observer.observe(c));
+
+    // --- architecture interactive ---
+    const archMap = {
+      'User': 'End user interacting with the Next.js dashboard.',
+      'Next.js': 'Frontend for availability comparison and route recommendations.',
+      'FastAPI': 'Asynchronous backend evaluating candidate station pairs concurrently.',
+      'Engine': 'Route analysis engine computing overlap and confirmation probability.',
+      'Provider': 'Modular data layer for real-time railway data integration.',
+      'PostgreSQL': 'Stores availability snapshots and application data.',
+      'Celery': 'Handles background monitoring tasks for availability snapshots.',
+      'Monitoring': 'Periodic tasks to fetch and update availability data.'
+    };
+    document.querySelectorAll('.arch-node').forEach(el => {
+      el.addEventListener('click', () => {
+        const key = el.dataset.arch;
+        document.getElementById('archDesc').textContent = archMap[key] || 'Component description';
+      });
+    });
+
+    // --- How I Think (interactive) ---
+    const thinkMap = {
+      problem: 'I start by clearly defining the problem. What is the actual failure state? For Rail Intel, it was: "waitlisted ticket → what are the alternatives?"',
+      research: 'I research existing solutions, constraints, and data sources. For Rail Intel, I looked at railway networks, availability patterns, and route overlaps.',
+      breakdown: 'I break the problem into smaller, manageable parts. For Rail Intel: station pairs, availability, route overlap, confirmation probability, ranking.',
+      design: 'I design the system architecture. For Rail Intel: FastAPI async engine, PostgreSQL for snapshots, Next.js for the dashboard, Celery for monitoring.',
+      build: 'I build iteratively. Starting with a minimal viable system, then adding features. For Rail Intel, I built the analysis engine first, then the dashboard.',
+      test: 'I test each component. For Rail Intel: unit tests for the analysis engine, integration tests for the API, and UI testing for the dashboard.',
+      improve: 'I iterate based on feedback and new data. For Rail Intel, I improved the ranking algorithm and added more granular availability data.'
+    };
+    const thinkSteps = document.querySelectorAll('.think-step');
+    const thinkDesc = document.getElementById('thinkDesc');
+    thinkSteps.forEach(step => {
+      step.addEventListener('click', () => {
+        thinkSteps.forEach(s => s.classList.remove('active'));
+        step.classList.add('active');
+        const key = step.dataset.think;
+        thinkDesc.textContent = thinkMap[key] || 'Approach description.';
+      });
+    });
+    // set default
+    thinkDesc.textContent = thinkMap['problem'];
+
+    // --- nav active ---
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a:not(.cv-btn)');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 100;
+        if (window.scrollY >= top) current = section.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+
+    // --- easter egg: konami ---
+    let konami = [];
+    const code = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    document.addEventListener('keydown', (e) => {
+      konami.push(e.key);
+      if (konami.length > code.length) konami.shift();
+      if (konami.join(',') === code.join(',')) {
+        alert('🦄 Madhav says: Leadership + engineering + curiosity.');
+        konami = [];
+      }
+    });
+
+    // --- sudo easter egg on terminal (double click) ---
+    document.querySelectorAll('.cmd').forEach(el => {
+      if (el.textContent === 'sudo') {
+        el.addEventListener('dblclick', () => {
+          document.getElementById('terminalOutput').innerHTML = 'sudo madhav --about → "Leadership + engineering + curiosity."';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
